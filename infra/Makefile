@@ -22,7 +22,7 @@ OBS_CRD := https://raw.githubusercontent.com/datreeio/CRDs-catalog/main/{{.Group
 k8s-validate:
 	@test -f $(OVERLAY)/secret.env || cp $(OVERLAY)/secret.env.example $(OVERLAY)/secret.env
 	@test -f $(OVERLAY)/grafana.env || cp $(OVERLAY)/grafana.env.example $(OVERLAY)/grafana.env
-	@test -f $(OVERLAY)/keys/jwt-rs256-private.pem || { mkdir -p $(OVERLAY)/keys && openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out $(OVERLAY)/keys/jwt-rs256-private.pem && rm -f $(OVERLAY)/keys/jwt-rs256-public.pem; }
+	@test -f $(OVERLAY)/keys/jwt-rs256-private.pem || { mkdir -p $(OVERLAY)/keys && openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out $(OVERLAY)/keys/jwt-rs256-private.pem && rm -f $(OVERLAY)/keys/jwt-rs256-public.pem; }
 	@test -f $(OVERLAY)/keys/jwt-rs256-public.pem || openssl pkey -in $(OVERLAY)/keys/jwt-rs256-private.pem -pubout -out $(OVERLAY)/keys/jwt-rs256-public.pem
 	bash $(dir $(lastword $(MAKEFILE_LIST)))scripts/render-kong.sh --template $(K8S_DIR)/base/kong/kong.tpl.yml --out $(K8S_DIR)/base/kong/kong.yml --public-key $(OVERLAY)/keys/jwt-rs256-public.pem
 	kustomize build $(OVERLAY) | kubeconform -strict -summary -kubernetes-version 1.32.0 -schema-location default

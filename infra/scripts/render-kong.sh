@@ -63,9 +63,9 @@ compose_mode() {
   local keys="$INFRA_DIR/keys"
   local priv="$keys/jwt-rs256-private.pem" pub="$keys/jwt-rs256-public.pem"
   if [ ! -f "$priv" ]; then
-    log "no JWT signing key yet — generating an RSA-2048 keypair under infra/keys/"
+    log "no JWT signing key yet — generating an RSA-4096 keypair under infra/keys/"
     mkdir -p "$keys"
-    openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$priv"
+    openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$priv"
     rm -f "$pub"
   fi
   [ -f "$pub" ] || openssl pkey -in "$priv" -pubout -out "$pub"

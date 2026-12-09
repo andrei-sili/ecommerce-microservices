@@ -49,7 +49,7 @@ trap 'rm -rf "$WORK"' EXIT
 BODYFILE="$WORK/body"
 # Throwaway key for the wrong-signature / wrong-iss rows (Kong never checks the sig of an unknown
 # iss, and must reject a good-iss token signed by the wrong key).
-openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$WORK/wrong.pem" 2>/dev/null
+openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$WORK/wrong.pem" 2>/dev/null
 
 FAILED=0
 b64url() { openssl base64 -e -A | tr '+/' '-_' | tr -d '='; }

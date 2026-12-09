@@ -153,7 +153,7 @@ jobs:
           # the gitignored keys/ dir. Generate an ephemeral throwaway keypair so kustomize's
           # generators can build; this job validates SCHEMA only and never runs these keys.
           mkdir -p keys
-          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out keys/jwt-rs256-private.pem
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out keys/jwt-rs256-private.pem
           openssl pkey -in keys/jwt-rs256-private.pem -pubout -out keys/jwt-rs256-public.pem
       # Slice 5e phase-4: the kong-config configMapGenerator reads the RENDERED base/kong/kong.yml
       # (gitignored). Render it from the template with the ephemeral key above BEFORE any kustomize
@@ -212,7 +212,7 @@ jobs:
           set -euo pipefail
           # Throwaway keypair: this job validates config shape only — the key never runs.
           mkdir -p /tmp/kong-keys
-          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out /tmp/kong-keys/priv.pem
+          openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out /tmp/kong-keys/priv.pem
           openssl pkey -in /tmp/kong-keys/priv.pem -pubout -out /tmp/kong-keys/pub.pem
           bash infra/scripts/render-kong.sh \
             --template infra/kong/kong.tpl.yml \
