@@ -74,7 +74,7 @@ class JwtFailFastTest {
   void weak1024BitPrivateKey_failsFast_namingModulus() {
     String message =
         failMessage(JwtTestKeys.SECRET, DUAL, JwtTestKeys.weak1024KeyPath(), VALID_PUBLIC);
-    assertTrue(message.contains("2048"), message);
+    assertTrue(message.contains("3072"), message);
   }
 
   @Test
@@ -109,7 +109,7 @@ class JwtFailFastTest {
             DUAL,
             JwtTestKeys.PRIVATE_KEY_PATH_A,
             Map.of(JwtTestKeys.KID_A, JwtTestKeys.weak1024PublicKeyPath()));
-    assertTrue(message.contains("2048"), message);
+    assertTrue(message.contains("3072"), message);
   }
 
   @Test
