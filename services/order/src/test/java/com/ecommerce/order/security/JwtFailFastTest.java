@@ -83,7 +83,7 @@ class JwtFailFastTest {
             JwtTestKeys.SECRET,
             DUAL,
             Map.of(JwtTestKeys.KID_A, JwtTestKeys.weak1024PublicKeyPath()));
-    assertTrue(message.contains("2048"), message);
+    assertTrue(message.contains("3072"), message);
   }
 
   @Test

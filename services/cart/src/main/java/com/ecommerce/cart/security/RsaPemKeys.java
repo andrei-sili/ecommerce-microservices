@@ -19,7 +19,7 @@ import java.util.Base64;
  */
 final class RsaPemKeys {
 
-  private static final int MIN_MODULUS_BITS = 2048;
+  private static final int MIN_MODULUS_BITS = 3072;
   private static final String PUBLIC_HEADER = "-----BEGIN PUBLIC KEY-----";
 
   private RsaPemKeys() {}

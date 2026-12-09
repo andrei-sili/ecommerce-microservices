@@ -124,9 +124,9 @@ fi
 # stable across re-runs so already-issued tokens stay valid. Recipe = runbook § "JWT keys".
 KEYS="$OVERLAY/keys"
 if [ ! -f "$KEYS/jwt-rs256-private.pem" ]; then
-  log "no JWT signing key yet — generating an RSA-2048 keypair under overlays/local/keys/"
+  log "no JWT signing key yet — generating an RSA-4096 keypair under overlays/local/keys/"
   mkdir -p "$KEYS"
-  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:2048 -out "$KEYS/jwt-rs256-private.pem"
+  openssl genpkey -algorithm RSA -pkeyopt rsa_keygen_bits:4096 -out "$KEYS/jwt-rs256-private.pem"
   rm -f "$KEYS/jwt-rs256-public.pem"
 fi
 [ -f "$KEYS/jwt-rs256-public.pem" ] || \

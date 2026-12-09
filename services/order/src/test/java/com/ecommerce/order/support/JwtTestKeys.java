@@ -30,9 +30,9 @@ public final class JwtTestKeys {
   public static final String KID_A = "user-rs256-2026-07";
   public static final String KID_B = "user-rs256-2026-99";
 
-  public static final KeyPair KEY_PAIR_A = generate(2048);
-  public static final KeyPair KEY_PAIR_B = generate(2048);
-  public static final KeyPair KEY_PAIR_WRONG = generate(2048);
+  public static final KeyPair KEY_PAIR_A = generate(3072);
+  public static final KeyPair KEY_PAIR_B = generate(3072);
+  public static final KeyPair KEY_PAIR_WRONG = generate(3072);
 
   /** SPKI DER bytes of key A's public key — one algorithm-confusion HMAC-key encoding. */
   public static final byte[] PUBLIC_KEY_DER_A = KEY_PAIR_A.getPublic().getEncoded();
