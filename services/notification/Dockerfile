@@ -44,6 +44,24 @@ RUN apt-get update \
            || { echo "FATAL: $pkg is older than 3.5.7-1~deb13u2 (CVE-2026-14456)" >&2; exit 1; }; \
        done
 
+# CVE-2026-136270 (HIGH, glibc: unsanitized OUTPUT_CHARSET, fixed in 2.41-12+deb13u6) and
+# CVE-2026-124851 (HIGH, libzstd1, fixed in 1.5.7+dfsg-1+deb13u1). Same reasoning as the
+# OpenSSL block above: as of 2026-12-09 python:3.12-slim still resolves to a digest with
+# the vulnerable versions, while trixie-security carries both fixes. Scoped to the three
+# packages the scan names, each asserted against its own fixed version.
+# Removal condition: delete this block once the base image ships these versions or newer.
+RUN apt-get update \
+    && apt-get install -y --no-install-recommends --only-upgrade \
+        libc6 \
+        libc-bin \
+        libzstd1 \
+    && rm -rf /var/lib/apt/lists/* \
+    && for spec in libc6=2.41-12+deb13u6 libc-bin=2.41-12+deb13u6 libzstd1=1.5.7+dfsg-1+deb13u1; do \
+           pkg="${spec%%=*}"; min="${spec#*=}"; \
+           dpkg --compare-versions "$(dpkg-query -W -f='${Version}' "$pkg")" ge "$min" \
+           || { echo "FATAL: $pkg is older than $min" >&2; exit 1; }; \
+       done
+
 # Copy installed packages from builder
 COPY --from=builder /usr/local/lib/python3.12/site-packages /usr/local/lib/python3.12/site-packages
 COPY --from=builder /usr/local/bin /usr/local/bin
